@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunrise Staff</title>
+<meta name="description" content="Teachers and office of Sunrise Public School">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sunrise Staff">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#0f172a}
+  #erp{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+  .layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;z-index:5}
+  .card{width:100%;max-width:380px;text-align:center}
+  .logo{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto}
+  h1{font-size:22px;margin:14px 0 4px}
+  .sub{color:#475569;font-size:14px;margin:0 0 18px}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+  .go{background:#1e3a8a;color:#fff}
+  .ghost{background:#fff;color:#334155;border:1.5px solid #cbd5e1;margin-top:10px;font-weight:600;font-size:15px}
+  .note{font-size:12.5px;color:#64748b;margin:8px 0 0}
+  .steps{background:#f1f5f9;border-radius:14px;padding:14px;text-align:left;margin:4px 0 12px}
+  .steps b{display:block;font-size:14px;margin-bottom:8px}
+  .st{display:flex;gap:10px;align-items:center;font-size:15px;margin:9px 0}
+  .n{flex:0 0 26px;height:26px;border-radius:50%;background:#1e3a8a;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .ic{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;border-radius:7px;background:#fff;border:1px solid #cbd5e1;font-weight:800;padding:0 6px}
+  .spin{width:34px;height:34px;border-radius:50%;border:4px solid #e2e8f0;border-top-color:#1e3a8a;margin:18px auto 0;animation:r 0.9s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<iframe id="erp" title="Sunrise Staff" allow="clipboard-write; camera; microphone" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<!-- ⏳ Opening -->
+<div class="layer" id="splash">
+  <div class="card">
+    <img class="logo" src="icons/icon-192.png" alt="">
+    <h1>Sunrise Staff</h1>
+    <p class="sub" id="splashTxt">Opening…</p>
+    <div class="spin" id="spinner"></div>
+    <button class="btn ghost hide" id="retry" type="button">🔄 Try again</button>
+  </div>
+</div>
+
+<!-- 📵 No internet -->
+<div class="layer hide" id="offline">
+  <div class="card">
+    <div style="font-size:56px">📶</div>
+    <h1>No internet</h1>
+    <p class="sub">Please check your internet (mobile data or Wi-Fi) and try again.</p>
+    <button class="btn go" id="offRetry" type="button">🔄 Try again</button>
+  </div>
+</div>
+
+<!-- 📲 Install -->
+<div class="layer hide" id="install">
+  <div class="card">
+    <img class="logo" src="icons/icon-192.png" alt="">
+    <h1>Sunrise Staff</h1>
+    <p class="sub">Teachers and office of Sunrise Public School</p>
+
+    <div id="oneTap" class="hide">
+      <button class="btn go" id="installBtn" type="button">📲 Install app</button>
+      <p class="note">One tap. Free. No Play Store needed.</p>
+    </div>
+
+    <div id="android" class="steps hide">
+      <b>📲 Install in 3 steps (Chrome)</b>
+      <div class="st"><span class="n">1</span><span>Tap <span class="ic">⋮</span> (3 dots) at the top right</span></div>
+      <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Install app</b> or <b style="display:inline">Add to Home screen</b></span></div>
+      <div class="st"><span class="n">3</span><span>Tap <b style="display:inline">Install</b></span></div>
+    </div>
+
+    <div id="ios" class="steps hide">
+      <b>📲 Install in 3 steps (Safari)</b>
+      <div class="st"><span class="n">1</span><span>Tap <span class="ic">⬆︎</span> Share at the bottom</span></div>
+      <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Add to Home Screen</b></span></div>
+      <div class="st"><span class="n">3</span><span>Tap <b style="display:inline">Add</b> (top right)</span></div>
+    </div>
+
+    <div id="inapp" class="steps hide">
+      <b>⚠️ Open this link in Chrome to install</b>
+      <div class="st"><span class="n">1</span><span>Tap <span class="ic">⋮</span> at the top right</span></div>
+      <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Open in Chrome</b> / <b style="display:inline">Open in browser</b></span></div>
+      <a class="btn go hide" id="chromeBtn" href="#" style="margin-top:10px">🌐 Open in Chrome</a>
+    </div>
+
+    <div id="desk" class="steps hide">
+      <b>💻 Install on this computer</b>
+      <div class="st"><span class="n">1</span><span>Click the install icon <span class="ic">⊕</span> at the right end of the address bar</span></div>
+      <div class="st"><span class="n">2</span><span>Click <b style="display:inline">Install</b></span></div>
+    </div>
+
+    <button class="btn ghost" id="skip" type="button">Open without installing</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var EXEC = 'https://script.google.com/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec';          // the school ERP (Google Apps Script) — data stays in the school's Google Sheets
+  var START = 'https://script.google.com/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec?app=s';        // first ERP address for this app
+  var APP = 's';            // 'p' = parents, 's' = staff (the ERP hides the other login)
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $('erp');
+  var ua = navigator.userAgent || '';
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var inAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\//i.test(ua);
+  var deferred = null, opened = false, slowTimer = null;
+
+  function show(id) { $(id).classList.remove('hide'); }
+  function hide(id) { $(id).classList.add('hide'); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /** Only addresses of the school ERP may open inside the app; the app mark (app=p / app=s) is always added. */
+  function erpUrl(u) {
+    u = String(u || '');
+    if (u.indexOf(EXEC) !== 0) return '';
+    if (!/[?&]app=/.test(u)) u += (u.indexOf('?') < 0 ? '?' : '&') + 'app=' + APP;
+    return u;
+  }
+  function openErp(u) {
+    var url = erpUrl(u); if (!url) return;
+    if (!navigator.onLine) { show('offline'); return; }
+    hide('offline'); show('splash'); hide('retry'); show('spinner'); $('splashTxt').textContent = 'Opening…';
+    clearTimeout(slowTimer);
+    slowTimer = setTimeout(function () { $('splashTxt').textContent = 'This is taking long. Please check your internet.'; show('retry'); }, 25000);
+    frame.src = url;
+  }
+  function ready() { clearTimeout(slowTimer); hide('splash'); }
+  frame.addEventListener('load', function () { if (frame.src) setTimeout(ready, 400); });
+
+  /* Messages from the ERP page (📱 2.9-84 AppBridge): open another ERP address inside the app. */
+  window.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(ev.origin || '')) return;
+    if (d.sunriseNav) openErp(d.sunriseNav);
+    else if (d.sunriseReady) ready();
+  });
+
+  $('retry').onclick = function () { openErp(frame.src || START); };
+  $('offRetry').onclick = function () { openErp(frame.src || START); };
+  window.addEventListener('offline', function () { if (!opened) show('offline'); });
+  window.addEventListener('online', function () { if (!$('offline').classList.contains('hide')) openErp(frame.src || START); });
+
+  function start() {
+    if (opened) return; opened = true;
+    hide('install');
+    openErp(START);
+  }
+
+  /* 📲 Install: one big button when the phone allows it, otherwise the right 3 steps for this phone. */
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e;
+    if (!opened) { show('oneTap'); hide('android'); hide('desk'); }
+  });
+  $('installBtn').onclick = function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (c) { deferred = null; hide('oneTap'); if (c && c.outcome === 'accepted') start(); }).catch(function () {});
+  };
+  window.addEventListener('appinstalled', function () { store('sr_inst', '1'); start(); });
+  $('skip').onclick = function () { store('sr_skip', String(Date.now())); start(); };
+
+  function askInstall() {
+    if (standalone) return false;                                   // already opened from the home screen
+    var skipped = Number(store('sr_skip') || 0);
+    if (skipped && Date.now() - skipped < 24 * 3600 * 1000) return false;   // asked once a day at most
+    show('install');
+    if (inAppBrowser && isAndroid) {
+      show('inapp');
+      var b = $('chromeBtn'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; b.classList.remove('hide');
+    } else if (inAppBrowser) show('inapp');
+    else if (isIOS) show('ios');
+    else if (isAndroid) show('android');
+    else show('desk');
+    return true;
+  }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if (!askInstall()) start();
+  else hide('splash');
+})();
+</script>
+</body>
+</html>
