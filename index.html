@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunrise Staff</title>
 <meta name="description" content="Teachers and office of Sunrise Public School">
-<meta name="theme-color" content="#1e3a8a">
+<meta name="theme-color" content="#26215C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -15,27 +15,56 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overscroll-behavior:none;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#0f172a}
+  :root{--brand:#26215C;--brand2:#332C78;--pale:#F6F7FC;--line:#D3D1EA;--gold:#C9A24C;--goldT:#F3E3B5;--goldD:#8A6A1F;--muted:#6B6455}
+  html,body{margin:0;height:100%;overscroll-behavior:none;background:var(--pale);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#2c2a25}
   #erp{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
-  .layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;z-index:5}
-  .card{width:100%;max-width:380px;text-align:center}
-  .logo{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto}
-  h1{font-size:22px;margin:14px 0 4px}
-  .sub{color:#475569;font-size:14px;margin:0 0 18px}
-  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
-  .go{background:#1e3a8a;color:#fff}
-  .ghost{background:#fff;color:#334155;border:1.5px solid #cbd5e1;margin-top:10px;font-weight:600;font-size:15px}
-  .note{font-size:12.5px;color:#64748b;margin:8px 0 0}
-  .steps{background:#f1f5f9;border-radius:14px;padding:14px;text-align:left;margin:4px 0 12px}
-  .steps b{display:block;font-size:14px;margin-bottom:8px}
+  .layer{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--pale);z-index:5;overflow:auto}
+  .brand{background:var(--brand);color:var(--goldT);text-align:center;padding:28px 18px 30px;border-bottom:3px solid var(--gold);border-radius:0 0 28px 28px;position:relative}
+  .crest{width:84px;height:84px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .crest img{width:100%;height:100%;object-fit:cover}
+  .est{font-size:11px;letter-spacing:3px;color:var(--gold);margin-top:12px;text-transform:uppercase;display:none}
+  h1{font:400 23px/1.25 Georgia,"Times New Roman",serif;color:#fff;margin:10px 0 0}
+  .rule{width:60px;height:1px;background:var(--gold);margin:10px auto}
+  .door{font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .tag{font:italic 14px Georgia,serif;color:#E8D49A;margin-top:6px;display:none}
+  .side{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:22px 16px 18px}
+  .card{width:100%;max-width:400px;text-align:center;display:flex;flex-direction:column;min-height:100%}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .h2{font:400 22px Georgia,serif;color:var(--brand);margin:0 0 4px}
+  .btn{display:block;width:100%;border:0;border-radius:10px;padding:15px;font-size:16.5px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;text-align:center}
+  .go{background:var(--brand);color:var(--goldT);border-bottom:3px solid var(--gold)}
+  .go:hover{background:var(--brand2)}
+  .ghost{background:#fff;color:var(--brand);border:1px solid var(--line);margin-top:10px;font-weight:600;font-size:15px}
+  .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .steps{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;margin:4px 0 12px}
+  .steps>b{display:block;font-size:14.5px;margin-bottom:8px;color:var(--brand)}
   .st{display:flex;gap:10px;align-items:center;font-size:15px;margin:9px 0}
-  .n{flex:0 0 26px;height:26px;border-radius:50%;background:#1e3a8a;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
-  .ic{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;border-radius:7px;background:#fff;border:1px solid #cbd5e1;font-weight:800;padding:0 6px}
-  .spin{width:34px;height:34px;border-radius:50%;border:4px solid #e2e8f0;border-top-color:#1e3a8a;margin:18px auto 0;animation:r 0.9s linear infinite}
+  .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand);color:var(--goldT);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .ic{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;border-radius:7px;background:var(--pale);border:1px solid var(--line);font-weight:800;padding:0 6px}
+  .spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);margin:18px auto 0;animation:r 0.9s linear infinite}
   @keyframes r{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  @media (prefers-reduced-motion:reduce){.spin,.point{animation:none}}
+  .point{position:fixed;top:6px;right:14px;font-size:44px;z-index:9;animation:bn 1s infinite;pointer-events:none}
+  @keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
   .hide{display:none!important}
-  .by{display:inline-flex;align-items:center;gap:5px;margin-top:22px;font-size:12px;color:#94a3b8;text-decoration:none}.by b{color:#1e3a8a;font-weight:700}.by:hover b{text-decoration:underline}
+  .by{display:block;margin-top:auto;padding-top:22px;font-size:12px;color:var(--muted);text-decoration:none}.by b{color:var(--brand);font-weight:700}.by:hover b{text-decoration:underline}
+  @media (min-width:900px){
+    .layer{flex-direction:row}
+    .brand{width:46%;border-radius:0;border-bottom:0;border-right:3px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px}
+    .brand::before{content:"";position:absolute;inset:18px;border:1px solid rgba(201,162,76,.7);border-radius:6px;pointer-events:none}
+    .crest{width:120px;height:120px;border-width:4px}
+    .est,.tag{display:block}
+    h1{font-size:34px}
+    .rule{width:80px;margin:16px auto 12px}
+    .side{align-items:center;padding:40px}
+    .card{min-height:0}
+  }
+  #ibar{position:fixed;top:0;left:0;right:0;height:44px;z-index:4;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--brand);color:var(--goldT);border-bottom:2px solid var(--gold);font-size:13.5px;padding:0 10px}
+  #ibar .ib{background:var(--gold);color:var(--brand);border:0;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer}
+  #ibar .ix{background:none;border:0;color:var(--goldT);font-size:20px;cursor:pointer;padding:0 4px}
+  body.bar #erp{top:44px;height:calc(100% - 44px)}
+  @media(max-width:420px){#ibar span{font-size:12.5px}}
+  .by2{display:block;margin-top:6px;font-size:12px;color:var(--brand);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -43,37 +72,42 @@
 
 <!-- ⏳ Opening -->
 <div class="layer" id="splash">
-  <div class="card">
-    <img class="logo" src="icons/icon-192.png" alt="">
-    <h1>Sunrise Staff</h1>
+  <aside class="brand"><div class="crest"><img src="icons/icon-192.png" alt=""></div><div class="est">Welcome to</div><h1>Sunrise Public School</h1><div class="rule"></div><div class="door">Staff Portal</div><div class="tag">Teachers of Sunrise Public School</div></aside>
+  <div class="side"><div class="card">
+    <p class="h2">Sunrise Staff</p>
     <p class="sub" id="splashTxt">Opening…</p>
     <div class="spin" id="spinner"></div>
     <button class="btn ghost hide" id="retry" type="button">🔄 Try again</button>
-    <a class="by" href="https://nexatechindia.com/?utm_source=sunrise-staff_app&amp;utm_medium=app" target="_blank" rel="noopener">Made by <b>NexaTech India</b> · nexatechindia.com</a>
-  </div>
+    <a class="by" href="https://nexatechindia.com/?utm_source=sunrise-staff_app&amp;utm_medium=app" target="_blank" rel="noopener">Powered by <b>NexaTech India</b></a><a class="by2 site hide" href="https://sunriseinstitutions.com" target="_blank" rel="noopener">🌐 Our school website</a>
+  </div></div>
 </div>
 
 <!-- 📵 No internet -->
 <div class="layer hide" id="offline">
-  <div class="card">
-    <div style="font-size:56px">📶</div>
-    <h1>No internet</h1>
+  <aside class="brand"><div class="crest"><img src="icons/icon-192.png" alt=""></div><div class="est">Welcome to</div><h1>Sunrise Public School</h1><div class="rule"></div><div class="door">Staff Portal</div><div class="tag">Teachers of Sunrise Public School</div></aside>
+  <div class="side"><div class="card">
+    <div style="font-size:52px">📶</div>
+    <p class="h2">No internet</p>
     <p class="sub">Please check your internet (mobile data or Wi-Fi) and try again.</p>
     <button class="btn go" id="offRetry" type="button">🔄 Try again</button>
-    <a class="by" href="https://nexatechindia.com/?utm_source=sunrise-staff_app&amp;utm_medium=app" target="_blank" rel="noopener">Made by <b>NexaTech India</b> · nexatechindia.com</a>
-  </div>
+    <a class="by" href="https://nexatechindia.com/?utm_source=sunrise-staff_app&amp;utm_medium=app" target="_blank" rel="noopener">Powered by <b>NexaTech India</b></a><a class="by2 site hide" href="https://sunriseinstitutions.com" target="_blank" rel="noopener">🌐 Our school website</a>
+  </div></div>
 </div>
 
 <!-- 📲 Install -->
 <div class="layer hide" id="install">
-  <div class="card">
-    <img class="logo" src="icons/icon-192.png" alt="">
-    <h1>Sunrise Staff</h1>
-    <p class="sub">Teachers and office of Sunrise Public School</p>
+  <aside class="brand"><div class="crest"><img src="icons/icon-192.png" alt=""></div><div class="est">Welcome to</div><h1>Sunrise Public School</h1><div class="rule"></div><div class="door">Staff Portal</div><div class="tag">Teachers of Sunrise Public School</div></aside>
+  <div class="side"><div class="card">
+    <p class="h2">Install the Sunrise Staff app</p>
+    <p class="sub">Opens in one tap next time — no link, no typing. Free, no Play Store needed.</p>
+
+    <div id="openapp" class="hide">
+      <div class="steps" style="border-color:var(--gold)"><b>✅ The app is already installed on this device</b><div style="font-size:14px;color:var(--muted)">Open it from the <b>Sunrise Staff</b> icon on your home screen — or tap below.</div></div>
+      <a class="btn go" id="openAppBtn" href="#">📲 Open in app</a>
+    </div>
 
     <div id="oneTap" class="hide">
       <button class="btn go" id="installBtn" type="button">📲 Install app</button>
-      <p class="note">One tap. Free. No Play Store needed.</p>
     </div>
 
     <div id="android" class="steps hide">
@@ -81,32 +115,42 @@
       <div class="st"><span class="n">1</span><span>Tap <span class="ic">⋮</span> (3 dots) at the top right</span></div>
       <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Install app</b> or <b style="display:inline">Add to Home screen</b></span></div>
       <div class="st"><span class="n">3</span><span>Tap <b style="display:inline">Install</b></span></div>
+      <div class="note">Samsung Internet: tap <b>≡</b> at the bottom right → <b>Add page to</b> → <b>Home screen</b>. If the menu says <b>Open app</b>, it is already installed.</div>
     </div>
 
     <div id="ios" class="steps hide">
-      <b>📲 Install in 3 steps (Safari)</b>
-      <div class="st"><span class="n">1</span><span>Tap <span class="ic">⬆︎</span> Share at the bottom</span></div>
+      <b>📲 Install in 3 steps (iPhone)</b>
+      <div class="st"><span class="n">1</span><span id="iosShare">Tap <span class="ic">⬆︎</span> Share at the bottom</span></div>
       <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Add to Home Screen</b></span></div>
       <div class="st"><span class="n">3</span><span>Tap <b style="display:inline">Add</b> (top right)</span></div>
     </div>
 
-    <div id="inapp" class="steps hide">
-      <b>⚠️ Open this link in Chrome to install</b>
-      <div class="st"><span class="n">1</span><span>Tap <span class="ic">⋮</span> at the top right</span></div>
-      <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Open in Chrome</b> / <b style="display:inline">Open in browser</b></span></div>
-      <a class="btn go hide" id="chromeBtn" href="#" style="margin-top:10px">🌐 Open in Chrome</a>
+    <div id="inapp" class="hide">
+      <div class="steps" style="border-color:var(--gold)">
+        <b>⚠️ This link is open inside WhatsApp / Facebook / Instagram</b>
+        <div style="font-size:14px;color:var(--muted)">Apps can't be installed from here. Open it in <b>Chrome</b> first — then install.</div>
+      </div>
+      <a class="btn go hide" id="chromeBtn" href="#">🌐 Open in Chrome</a>
+      <div class="steps" style="margin-top:12px">
+        <b id="inappOr">Or do it yourself:</b>
+        <div class="st"><span class="n">1</span><span>Tap <span class="ic">⋮</span> at the <b style="display:inline">top right</b> of this screen</span></div>
+        <div class="st"><span class="n">2</span><span>Tap <b style="display:inline">Open in Chrome</b> / <b style="display:inline">Open in browser</b><span id="iosSaf" class="hide"> / <b style="display:inline">Open in Safari</b></span></span></div>
+        <div class="st"><span class="n">3</span><span>In Chrome, tap <b style="display:inline">Install</b></span></div>
+      </div>
     </div>
 
     <div id="desk" class="steps hide">
       <b>💻 Install on this computer</b>
-      <div class="st"><span class="n">1</span><span>Click the install icon <span class="ic">⊕</span> at the right end of the address bar</span></div>
-      <div class="st"><span class="n">2</span><span>Click <b style="display:inline">Install</b></span></div>
+      <div class="st"><span class="n">1</span><span>Click the install icon <span class="ic">⊕</span> at the right end of the address bar<br><small style="color:var(--muted)">or <b>⋮</b> → <b>Cast, save and share</b> → <b>Install page as app</b></small></span></div>
+      <div class="st"><span class="n">2</span><span>Click <b style="display:inline">Install</b> — it opens in its own window, with an icon on your desktop</span></div>
     </div>
 
     <button class="btn ghost" id="skip" type="button">Open without installing</button>
-    <a class="by" href="https://nexatechindia.com/?utm_source=sunrise-staff_app&amp;utm_medium=app" target="_blank" rel="noopener">Made by <b>NexaTech India</b> · nexatechindia.com</a>
-  </div>
+    <a class="by" href="https://nexatechindia.com/?utm_source=sunrise-staff_app&amp;utm_medium=app" target="_blank" rel="noopener">Powered by <b>NexaTech India</b></a><a class="by2 site hide" href="https://sunriseinstitutions.com" target="_blank" rel="noopener">🌐 Our school website</a>
+  </div></div>
 </div>
+<div class="point hide" id="point">👆</div>
+<div id="ibar" class="hide"><span>📲 <b>Install the Sunrise Staff app</b> — one tap next time</span><button class="ib" id="ibarGo" type="button">Install</button><button class="ix" id="ibarX" type="button" aria-label="Close">×</button></div>
 
 <script>
 (function () {
@@ -117,10 +161,15 @@
   var $ = function (id) { return document.getElementById(id); };
   var frame = $('erp');
   var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/i.test(ua);
-  var inAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\//i.test(ua);
+  /* In-app browsers (WhatsApp, Instagram, Facebook…) can't install apps. WhatsApp's browser doesn't always say "WhatsApp",
+     so the browser's brand list is checked too (NexaTech standard, from Nexa TypeWala). */
+  var brands = ((navigator.userAgentData && navigator.userAgentData.brands) || []).map(function (b) { return b.brand; });
+  var realChrome = brands.indexOf('Google Chrome') > -1 || brands.indexOf('Microsoft Edge') > -1;
+  var inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Line\/|; wv\)|GSA\//i.test(ua) || brands.indexOf('Android WebView') > -1
+    || (isAndroid && !realChrome && !/SamsungBrowser|Firefox|OPR|EdgA|UCBrowser|MiuiBrowser|HeyTap|VivoBrowser/i.test(ua) && brands.length > 0);
   var deferred = null, opened = false, slowTimer = null;
 
   function show(id) { $(id).classList.remove('hide'); }
@@ -162,38 +211,59 @@
 
   function start() {
     if (opened) return; opened = true;
-    hide('install');
+    hide('install'); hide('point');
     openErp(START);
   }
 
   /* 📲 Install: one big button when the phone allows it, otherwise the right 3 steps for this phone. */
   window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e;
-    if (!opened) { show('oneTap'); hide('android'); hide('desk'); }
+    e.preventDefault(); deferred = e; store('sr_inst', '0');
+    if (!opened && !inAppBrowser) { show('oneTap'); hide('android'); hide('desk'); hide('ios'); hide('point'); }
   });
   $('installBtn').onclick = function () {
     if (!deferred) return;
     deferred.prompt();
-    deferred.userChoice.then(function (c) { deferred = null; hide('oneTap'); if (c && c.outcome === 'accepted') start(); }).catch(function () {});
+    deferred.userChoice.then(function (c) { deferred = null; hide('oneTap'); if (c && c.outcome === 'accepted') { store('sr_inst', '1'); bar(false); if (opened) { hide('install'); hide('point'); } else start(); } else askInstall(true); }).catch(function () {});
   };
-  window.addEventListener('appinstalled', function () { store('sr_inst', '1'); start(); });
-  $('skip').onclick = function () { store('sr_skip', String(Date.now())); start(); };
+  window.addEventListener('appinstalled', function () { store('sr_inst', '1'); bar(false); if (opened) { hide('install'); hide('point'); } else start(); });
+  /* 📲 NexaTech standard (like Nexa TypeWala): the install screen comes every time the app is opened in a browser;
+     after "Open without installing" a slim Install bar stays on top (× hides it for 3 days). */
+  function bar(on) {
+    if (on && (standalone || store('sr_inst') === '1' || Number(store('sr_bar_off') || 0) > Date.now())) on = false;
+    $('ibar').classList.toggle('hide', !on); document.body.classList.toggle('bar', !!on);
+  }
+  $('ibarGo').onclick = function () { askInstall(true); };
+  $('ibarX').onclick = function () { store('sr_bar_off', String(Date.now() + 3 * 24 * 3600 * 1000)); bar(false); };
+  $('skip').onclick = function () { if (opened) { hide('install'); hide('point'); } else start(); bar(true); };
 
-  function askInstall() {
-    if (standalone) return false;                                   // already opened from the home screen
-    var skipped = Number(store('sr_skip') || 0);
-    if (skipped && Date.now() - skipped < 24 * 3600 * 1000) return false;   // asked once a day at most
+  function askInstall(fromBar) {
+    if (standalone) { store('sr_inst', '1'); return false; }          // opened as the installed app
     show('install');
-    if (inAppBrowser && isAndroid) {
-      show('inapp');
-      var b = $('chromeBtn'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; b.classList.remove('hide');
-    } else if (inAppBrowser) show('inapp');
-    else if (isIOS) show('ios');
-    else if (isAndroid) show('android');
-    else show('desk');
+    ['openapp', 'inapp', 'ios', 'android', 'desk'].forEach(hide);
+    $('skip').textContent = 'Open without installing';
+    if (!inAppBrowser && store('sr_inst') === '1' && !fromBar) {        // installed already, but opened in the browser (e.g. a WhatsApp link)
+      show('openapp'); hide('oneTap');
+      var oa = $('openAppBtn');
+      if (isAndroid) oa.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;end';   // Android hands the address to the installed app
+      else oa.classList.add('hide');
+      $('skip').textContent = 'Continue in the browser';
+      return true;
+    }
+    if (deferred && !inAppBrowser) { show('oneTap'); return true; }
+    if (inAppBrowser) {
+      show('inapp'); hide('oneTap');
+      if (isAndroid) { var b = $('chromeBtn'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; b.classList.remove('hide'); }
+      else { $('inappOr').textContent = 'Do this:'; $('iosSaf').classList.remove('hide'); }
+      show('point');
+    }
+    else if (isIOS) { show('ios'); if (/CriOS/i.test(ua)) { $('iosShare').innerHTML = 'Tap <span class="ic">⬆︎</span> Share at the <b style="display:inline">top right</b>'; show('point'); } }
+    else if (isAndroid) { show('android'); show('point'); }
+    else { show('desk'); show('point'); }
     return true;
   }
 
+  /* 🌐 school website link: Admin app now; every app from Founder's Day, 3 January 2027 (India time) */
+  if (APP === 'a' || Date.now() >= Date.UTC(2027, 0, 2, 18, 30)) Array.prototype.forEach.call(document.querySelectorAll('.site'), function (x) { x.classList.remove('hide'); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   if (!askInstall()) start();
   else hide('splash');
