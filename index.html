@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#0f172a}
+  html,body{margin:0;height:100%;overscroll-behavior:none;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#0f172a}
   #erp{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
   .layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff;z-index:5}
   .card{width:100%;max-width:380px;text-align:center}
@@ -140,17 +140,19 @@
     hide('offline'); show('splash'); hide('retry'); show('spinner'); $('splashTxt').textContent = 'Opening…';
     clearTimeout(slowTimer);
     slowTimer = setTimeout(function () { $('splashTxt').textContent = 'This is taking long. Please check your internet.'; show('retry'); }, 25000);
-    frame.src = url;
+    if (frame.src) { try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; } } else frame.src = url;
   }
-  function ready() { clearTimeout(slowTimer); hide('splash'); }
-  frame.addEventListener('load', function () { if (frame.src) setTimeout(ready, 400); });
+  /* One loading only: the splash stays until the ERP page is painted (sunriseShown); 12 s after load at the latest. */
+  var shownTimer = null;
+  function ready() { clearTimeout(slowTimer); clearTimeout(shownTimer); hide('splash'); }
+  frame.addEventListener('load', function () { if (frame.src) { clearTimeout(shownTimer); shownTimer = setTimeout(ready, 12000); } });
 
   /* Messages from the ERP page (📱 2.9-84 AppBridge): open another ERP address inside the app. */
   window.addEventListener('message', function (ev) {
     var d = ev.data || {};
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(ev.origin || '')) return;
     if (d.sunriseNav) openErp(d.sunriseNav);
-    else if (d.sunriseReady) ready();
+    else if (d.sunriseShown) ready();
   });
 
   $('retry').onclick = function () { openErp(frame.src || START); };

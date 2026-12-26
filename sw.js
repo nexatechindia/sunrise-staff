@@ -1,6 +1,6 @@
 /* Sunrise Staff — keeps the app's own small files on the phone so it opens fast and can say "No internet".
    The school data is never stored here: the ERP always loads fresh from the school's server. */
-var CACHE = 'sunrise-staff-v1';
+var CACHE = 'sunrise-staff-v2';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-180.png', 'icons/favicon-48.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
