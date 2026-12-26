@@ -98,7 +98,7 @@
 <div class="layer hide" id="install">
   <aside class="brand"><div class="crest"><img src="icons/icon-192.png" alt=""></div><div class="est">Welcome to</div><h1>Sunrise Public School</h1><div class="rule"></div><div class="door">Staff Portal</div><div class="tag">Teachers of Sunrise Public School</div></aside>
   <div class="side"><div class="card">
-    <p class="h2">Install the Sunrise Staff app</p>
+    <p class="h2" id="instH">Install the Sunrise Staff app</p>
     <p class="sub">Opens in one tap next time — no link, no typing. Free, no Play Store needed.</p>
 
     <div id="openapp" class="hide">
@@ -239,10 +239,10 @@
   function askInstall(fromBar) {
     if (standalone) { store('sr_inst', '1'); return false; }          // opened as the installed app
     show('install');
-    ['openapp', 'inapp', 'ios', 'android', 'desk'].forEach(hide);
+    ['openapp', 'inapp', 'ios', 'android', 'desk'].forEach(hide); $('instH').textContent = 'Install the ' + document.title + ' app';
     $('skip').textContent = 'Open without installing';
     if (!inAppBrowser && store('sr_inst') === '1' && !fromBar) {        // installed already, but opened in the browser (e.g. a WhatsApp link)
-      show('openapp'); hide('oneTap');
+      show('openapp'); hide('oneTap'); $('instH').textContent = document.title + ' app';
       var oa = $('openAppBtn');
       if (isAndroid) oa.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;end';   // Android hands the address to the installed app
       else oa.classList.add('hide');
