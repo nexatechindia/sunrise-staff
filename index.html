@@ -155,8 +155,9 @@
 <script>
 (function () {
   'use strict';
-  var EXEC = 'https://script.google.com/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec';          // the school ERP (Google Apps Script) — data stays in the school's Google Sheets
-  var START = 'https://script.google.com/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec?app=s';        // first ERP address for this app
+  var EXEC = 'https://script.google.com/a/~/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec';   // /a/~/ form: no Google account switch (/u/1/) — that switch made Google show "Sorry, unable to open the file" on phones/computers with 2+ Google accounts
+  var EXEC0 = 'https://script.google.com/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec';          // the school ERP (Google Apps Script) — data stays in the school's Google Sheets
+  var START = 'https://script.google.com/a/~/macros/s/AKfycbxltOY6KbJIG5eDN0XyULy0jqXvOGA44ztKfYPsz7aX0259KDqkI-Ymq3vj8GBQnnmm/exec?app=s';        // first ERP address for this app
   var APP = 's';            // 'p' = parents, 's' = staff (the ERP hides the other login)
   var $ = function (id) { return document.getElementById(id); };
   var frame = $('erp');
@@ -178,13 +179,13 @@
 
   /** Only addresses of the school ERP may open inside the app; the app mark (app=p / app=s) is always added. */
   function erpUrl(u) {
-    u = String(u || '');
+    u = String(u || '').replace(/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/(u\/\d+\/)?s\//, 'https://script.google.com/a/~/macros/s/');   // any form of the ERP address → the safe /a/~/ form
     if (u.indexOf(EXEC) !== 0) return '';
     if (!/[?&]app=/.test(u)) u += (u.indexOf('?') < 0 ? '?' : '&') + 'app=' + APP;
     return u;
   }
   function openErp(u) {
-    var url = erpUrl(u); if (!url) return;
+    var url = erpUrl(u); if (!url) return; lastUrl = url;
     if (!navigator.onLine) { show('offline'); return; }
     hide('offline'); show('splash'); hide('retry'); show('spinner'); $('splashTxt').textContent = 'Opening…';
     clearTimeout(slowTimer);
@@ -192,9 +193,22 @@
     if (frame.src) { try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; } } else frame.src = url;
   }
   /* One loading only: the splash stays until the ERP page is painted (sunriseShown); 12 s after load at the latest. */
-  var shownTimer = null;
-  function ready() { clearTimeout(slowTimer); clearTimeout(shownTimer); hide('splash'); }
-  frame.addEventListener('load', function () { if (frame.src) { clearTimeout(shownTimer); shownTimer = setTimeout(ready, 12000); } });
+  /* 🔁 2.9-178: if Google shows its own error page instead of the ERP ("Sorry, unable to open the file"), the ERP never says
+     sunriseShown — so the splash stays on, the page is quietly opened again (2 tries), and only then a "Try again" button shows.
+     The Google error page is never shown to parents / staff. */
+  var shownTimer = null, tries = 0, lastUrl = '';
+  function ready() { clearTimeout(slowTimer); clearTimeout(shownTimer); tries = 0; hide('splash'); }
+  function again() {
+    if (tries < 2 && lastUrl) {
+      tries++; $('splashTxt').textContent = 'Opening…';
+      var u = lastUrl.replace(/([?&])_r=\d+/, '$1').replace(/[?&]$/, ''); u += (u.indexOf('?') < 0 ? '?' : '&') + '_r=' + Date.now();
+      try { frame.src = u; } catch (e) {}
+      return;
+    }
+    clearTimeout(slowTimer); show('splash'); hide('spinner'); show('retry');
+    $('splashTxt').textContent = 'Could not open right now. Please tap Try again.';
+  }
+  frame.addEventListener('load', function () { if (frame.src) { clearTimeout(shownTimer); shownTimer = setTimeout(again, 9000); } });
 
   /* Messages from the ERP page (📱 2.9-84 AppBridge): open another ERP address inside the app. */
   window.addEventListener('message', function (ev) {
@@ -204,8 +218,8 @@
     else if (d.sunriseShown) ready();
   });
 
-  $('retry').onclick = function () { openErp(frame.src || START); };
-  $('offRetry').onclick = function () { openErp(frame.src || START); };
+  $('retry').onclick = function () { tries = 0; openErp(lastUrl || START); };
+  $('offRetry').onclick = function () { tries = 0; openErp(lastUrl || START); };
   window.addEventListener('offline', function () { if (!opened) show('offline'); });
   window.addEventListener('online', function () { if (!$('offline').classList.contains('hide')) openErp(frame.src || START); });
 
