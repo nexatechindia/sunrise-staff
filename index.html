@@ -281,7 +281,7 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   /* 🔗 2.9-182 ?open=<ERP address> (from "Open in new tab" / "See as" inside the app): open it straight away, inside the app,
      so the login stays on this device (a plain Google tab can't see the app's login). Only school-ERP addresses are accepted. */
-  var OPEN = ''; try { OPEN = erpUrl(new URLSearchParams(location.search).get('open') || ''); } catch (e) {}
+  var OPEN = ''; try { OPEN = erpUrl(new URLSearchParams(location.search).get('open') || ''); if (OPEN) sessionStorage.setItem('sr_open', OPEN); else OPEN = erpUrl(sessionStorage.getItem('sr_open') || ''); } catch (e) {}   // reload of this tab keeps its page
   if (OPEN) { START = OPEN; try { history.replaceState(null, '', location.pathname); } catch (e) {} start(); bar(true); }
   else if (!askInstall()) start();
   else hide('splash');
