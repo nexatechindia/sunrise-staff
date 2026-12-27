@@ -279,7 +279,11 @@
   /* 🌐 school website link: Admin app now; every app from Founder's Day, 3 January 2027 (India time) */
   if (APP === 'a' || Date.now() >= Date.UTC(2027, 0, 2, 18, 30)) Array.prototype.forEach.call(document.querySelectorAll('.site'), function (x) { x.classList.remove('hide'); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-  if (!askInstall()) start();
+  /* 🔗 2.9-182 ?open=<ERP address> (from "Open in new tab" / "See as" inside the app): open it straight away, inside the app,
+     so the login stays on this device (a plain Google tab can't see the app's login). Only school-ERP addresses are accepted. */
+  var OPEN = ''; try { OPEN = erpUrl(new URLSearchParams(location.search).get('open') || ''); } catch (e) {}
+  if (OPEN) { START = OPEN; try { history.replaceState(null, '', location.pathname); } catch (e) {} start(); bar(true); }
+  else if (!askInstall()) start();
   else hide('splash');
 })();
 </script>
