@@ -200,7 +200,7 @@
      sunriseShown — so the splash stays on, the page is quietly opened again (2 tries), and only then a "Try again" button shows.
      The Google error page is never shown to parents / staff. */
   var shownTimer = null, tries = 0, lastUrl = '';
-  function ready() { clearTimeout(slowTimer); clearTimeout(shownTimer); tries = 0; hide('splash'); }
+  function ready() { clearTimeout(slowTimer); clearTimeout(shownTimer); tries = 0; hide('splash'); try { if (navigator.userActivation && navigator.userActivation.hasBeenActive) arm(); } catch (e) {} }
   function again() {
     if (tries < 2 && lastUrl) {
       tries++; $('splashTxt').textContent = 'Opening…';
@@ -213,12 +213,25 @@
   }
   frame.addEventListener('load', function () { if (frame.src) { clearTimeout(shownTimer); shownTimer = setTimeout(again, 9000); } });
 
+  /* ◀ The phone's Back button reaches this page, so this page keeps one "guard" step and asks the ERP what Back should do:
+     close a popup / go Home / ask "Do you want to exit?". A guard step is added only after a tap (Chrome skips steps added without one). */
+  /* Two guard steps are kept, set on a tap (Chrome skips steps added without one): Back 1 = close / go Home, Back 2 = "Do you want to exit?". */
+  var g = 0, leaving = false;
+  function arm() { if (leaving || !opened) return; try { while (g < 2) { history.pushState({ g: g + 1 }, ''); g++; } } catch (e) {} }
+  function toErp(m) { var send = function (w, n) { try { w.postMessage(m, '*'); } catch (e) {} if (n < 3) for (var i = 0; i < w.length; i++) { try { send(w[i], n + 1); } catch (e) {} } }; try { send(frame.contentWindow, 0); } catch (e) {} }
+  window.addEventListener('popstate', function () {
+    if (leaving) return;
+    if (g <= 0) return; g--;
+    toErp({ sunriseBack: 1 });
+  });
   /* Messages from the ERP page (📱 2.9-84 AppBridge): open another ERP address inside the app. */
   window.addEventListener('message', function (ev) {
     var d = ev.data || {};
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(ev.origin || '')) return;
     if (d.sunriseNav) openErp(d.sunriseNav);
     else if (d.sunriseShown) ready();
+    else if (d.sunriseTap || d.sunriseBackDone || d.sunriseAsk) arm();   /* ◀ 2.9-195 Back guard (same as the Parents app) */
+    else if (d.sunriseExit) { leaving = true; if (g > 0) { var n = g; g = 0; history.go(-n); setTimeout(function () { try { history.back(); } catch (e) {} }, 350); } else history.back(); setTimeout(function () { try { window.close(); } catch (e) {} }, 700); }
   });
 
   $('retry').onclick = function () { tries = 0; openErp(lastUrl || START); };
