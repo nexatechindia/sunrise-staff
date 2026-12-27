@@ -234,6 +234,26 @@
     else if (d.sunriseExit) { leaving = true; if (g > 0) { var n = g; g = 0; history.go(-n); setTimeout(function () { try { history.back(); } catch (e) {} }, 350); } else history.back(); setTimeout(function () { try { window.close(); } catch (e) {} }, 700); }
   });
 
+  /* 🎙️ 2.9-208 Speaking for the ERP: Google's own frame does not pass the microphone on to the ERP page,
+     so the ERP asks this page to listen ({ sunriseMic }) and gets the words back ({ sunriseMicText / sunriseMicEnd }). */
+  var micRec = null;
+  function micStart(lang) {
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!R) { toErp({ sunriseMicEnd: 1, err: 'no-support' }); return; }
+    if (micRec) { try { micRec.stop(); } catch (e) {} return; }
+    var r = new R(); r.lang = lang || 'en-IN'; r.interimResults = true; r.maxAlternatives = 1; micRec = r;
+    r.onresult = function (e) { var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; toErp({ sunriseMicText: t, fin: !!e.results[e.results.length - 1].isFinal }); };
+    r.onerror = function (e) { toErp({ sunriseMicEnd: 1, err: e.error || 'error' }); };
+    r.onend = function () { micRec = null; toErp({ sunriseMicEnd: 1 }); };
+    try { r.start(); toErp({ sunriseMicOn: 1 }); } catch (e) { micRec = null; toErp({ sunriseMicEnd: 1, err: 'start' }); }
+  }
+  window.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent|google)\.com$/.test(ev.origin || '')) return;
+    if (d.sunriseMic) micStart(d.lang);
+    else if (d.sunriseMicStop && micRec) { try { micRec.stop(); } catch (e) {} }
+  });
+
   $('retry').onclick = function () { tries = 0; openErp(lastUrl || START); };
   $('offRetry').onclick = function () { tries = 0; openErp(lastUrl || START); };
   window.addEventListener('offline', function () { if (!opened) show('offline'); });
