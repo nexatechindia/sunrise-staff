@@ -65,6 +65,9 @@
   body.bar #erp{top:44px;height:calc(100% - 44px)}
   @media(max-width:420px){#ibar span{font-size:12.5px}}
   .by2{display:block;margin-top:6px;font-size:12px;color:var(--brand);font-weight:700;text-decoration:none}
+  body.phonev{background:#e5e7eb}
+  body.phonev #erp{width:390px;height:min(844px,calc(100vh - 24px));left:50%;top:12px;transform:translateX(-50%);border:10px solid #111;border-radius:34px;box-sizing:content-box}
+  body.phonev #ibar{display:none}
 </style>
 </head>
 <body>
@@ -281,6 +284,8 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   /* 🔗 2.9-182 ?open=<ERP address> (from "Open in new tab" / "See as" inside the app): open it straight away, inside the app,
      so the login stays on this device (a plain Google tab can't see the app's login). Only school-ERP addresses are accepted. */
+  /* 📱 2.9-189 ?phone=1 — see the app at phone size on a computer (for checking designs); ?phone=0 turns it off. This tab only. */
+  try { var PH = new URLSearchParams(location.search).get('phone'); if (PH !== null) sessionStorage.setItem('sr_phone', PH === '0' ? '' : '1'); if (sessionStorage.getItem('sr_phone')) document.body.classList.add('phonev'); } catch (e) {}
   var OPEN = ''; try { OPEN = erpUrl(new URLSearchParams(location.search).get('open') || ''); if (OPEN) sessionStorage.setItem('sr_open', OPEN); else OPEN = erpUrl(sessionStorage.getItem('sr_open') || ''); } catch (e) {}   // reload of this tab keeps its page
   if (OPEN) { START = OPEN; try { history.replaceState(null, '', location.pathname); } catch (e) {} start(); bar(true); }
   else if (!askInstall()) start();
