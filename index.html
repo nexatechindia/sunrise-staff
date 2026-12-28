@@ -294,7 +294,7 @@
     if (!inAppBrowser && store('sr_inst') === '1' && !fromBar) {        // installed already, but opened in the browser (e.g. a WhatsApp link)
       show('openapp'); hide('oneTap'); $('instH').textContent = document.title + ' app';
       var oa = $('openAppBtn');
-      if (isAndroid) oa.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;end';   // Android hands the address to the installed app
+      if (isAndroid) oa.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';   // never a 'download' message: no app → the same page opens   // Android hands the address to the installed app
       else oa.classList.add('hide');
       $('skip').textContent = 'Continue in the browser';
       return true;
@@ -302,7 +302,7 @@
     if (deferred && !inAppBrowser) { show('oneTap'); return true; }
     if (inAppBrowser) {
       show('inapp'); hide('oneTap');
-      if (isAndroid) { var b = $('chromeBtn'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; b.classList.remove('hide'); }
+      if (isAndroid) { var b = $('chromeBtn'); b.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end'; b.classList.remove('hide'); }
       else { $('inappOr').textContent = 'Do this:'; $('iosSaf').classList.remove('hide'); }
       show('point');
     }
