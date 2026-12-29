@@ -321,6 +321,8 @@
   try { var PH = new URLSearchParams(location.search).get('phone'); if (PH !== null) sessionStorage.setItem('sr_phone', PH === '0' ? '' : '1'); if (sessionStorage.getItem('sr_phone')) document.body.classList.add('phonev'); } catch (e) {}
   var OPEN = ''; try { OPEN = erpUrl(new URLSearchParams(location.search).get('open') || ''); if (OPEN) sessionStorage.setItem('sr_open', OPEN); else OPEN = erpUrl(sessionStorage.getItem('sr_open') || ''); } catch (e) {}   // reload of this tab keeps its page
   if (OPEN) { START = OPEN; try { history.replaceState(null, '', location.pathname); } catch (e) {} start(); bar(true); }
+  else if (standalone) start();
+  else if (!inAppBrowser && store('sr_inst') !== '1') { start(); bar(true); }   // 🔑 2.9-256 login box (User ID + Password) opens straight away; the Install bar stays on top (Install → the steps)
   else if (!askInstall()) start();
   else hide('splash');
 })();
