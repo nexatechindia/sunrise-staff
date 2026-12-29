@@ -200,7 +200,8 @@
      sunriseShown — so the splash stays on, the page is quietly opened again (2 tries), and only then a "Try again" button shows.
      The Google error page is never shown to parents / staff. */
   var shownTimer = null, tries = 0, lastUrl = '';
-  function ready() { clearTimeout(slowTimer); clearTimeout(shownTimer); tries = 0; hide('splash'); try { if (navigator.userActivation && navigator.userActivation.hasBeenActive) arm(); } catch (e) {} }
+  var everShown = false;
+  function ready() { everShown = true; clearTimeout(slowTimer); clearTimeout(shownTimer); tries = 0; hide('splash'); try { if (navigator.userActivation && navigator.userActivation.hasBeenActive) arm(); } catch (e) {} }
   function again() {
     if (tries < 2 && lastUrl) {
       tries++; $('splashTxt').textContent = 'Opening…';
@@ -211,7 +212,9 @@
     clearTimeout(slowTimer); show('splash'); hide('spinner'); show('retry');
     $('splashTxt').textContent = 'Could not open right now. Please tap Try again.';
   }
-  frame.addEventListener('load', function () { if (frame.src) { clearTimeout(shownTimer); shownTimer = setTimeout(again, 9000); } });
+  /* 🩹 2.9-257 the quiet re-open is only for the FIRST opening. After the ERP has shown once (e.g. right after Login), a slow page is never
+     re-opened by itself — re-opening the logged-in page made it ask for the login again. Wait 20 s (was 9 s) before trying again. */
+  frame.addEventListener('load', function () { if (frame.src && !everShown) { clearTimeout(shownTimer); shownTimer = setTimeout(again, 20000); } });
 
   /* ◀ The phone's Back button reaches this page, so this page keeps one "guard" step and asks the ERP what Back should do:
      close a popup / go Home / ask "Do you want to exit?". A guard step is added only after a tap (Chrome skips steps added without one). */
